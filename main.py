@@ -17,7 +17,7 @@ from kivy.uix.switch import Switch
 from kivy.utils import platform
 from PIL import Image
 
-from core.processor import create_painting
+from processor import create_painting
 
 Window.clearcolor = (0.10, 0.11, 0.13, 1)
 
