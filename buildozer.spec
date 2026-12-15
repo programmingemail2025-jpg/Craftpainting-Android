@@ -10,7 +10,8 @@ orientation = portrait
 fullscreen = 0
 
 android.permissions = READ_MEDIA_IMAGES,READ_EXTERNAL_STORAGE
-android.api = 35
+android.api = 34
+android.skip_update = 0
 android.minapi = 23
 android.ndk = 27c
 android.archs = arm64-v8a, armeabi-v7a
