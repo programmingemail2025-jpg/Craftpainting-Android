@@ -36,6 +36,28 @@ jobs:
           pip install --user --upgrade pip setuptools wheel
           pip install --user buildozer cython==0.29.36
 
+      - name: Fix Buildozer SDK version selection
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import buildozer
+
+          path = Path(buildozer.__file__).parent / "targets" / "android.py"
+          source = path.read_text()
+
+          old = "build_tools_versions.append(parse(version))"
+          new = (
+              "parsed_version = parse(version)\n"
+              "            if not parsed_version.is_prerelease:\n"
+              "                build_tools_versions.append(parsed_version)"
+          )
+
+          if old not in source:
+              raise SystemExit("Не вдалося знайти потрібний фрагмент Buildozer")
+
+          path.write_text(source.replace(old, new))
+          print("Buildozer patched successfully")
+          PY
       - name: Build APK
         run: |
           export PATH="$HOME/.local/bin:$PATH"
